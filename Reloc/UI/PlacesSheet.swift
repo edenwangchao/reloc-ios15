@@ -217,7 +217,7 @@ struct PlacesSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
+        relocNavigationStack {
             VStack(spacing: 0) {
                 topControlsHeader
 

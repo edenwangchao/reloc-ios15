@@ -887,7 +887,7 @@ public final class RelocViewModel: ObservableObject {
         )
         savedRoutes.insert(route, at: 0)
         store.saveSavedRoutes(savedRoutes)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func renameSavedRoute(id: UUID, newName: String) {
@@ -895,13 +895,13 @@ public final class RelocViewModel: ObservableObject {
         guard !trimmed.isEmpty, let idx = savedRoutes.firstIndex(where: { $0.id == id }) else { return }
         savedRoutes[idx].name = trimmed
         store.saveSavedRoutes(savedRoutes)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func deleteSavedRoute(id: UUID) {
         savedRoutes.removeAll { $0.id == id }
         store.saveSavedRoutes(savedRoutes)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func loadSavedRoute(_ route: SavedRoute) {
@@ -1142,7 +1142,7 @@ public final class RelocViewModel: ObservableObject {
             savedRoutes = mergedRoutes
             store.saveFavorites(favorites)
             store.saveSavedRoutes(savedRoutes)
-            RelocAppShortcuts.updateAppShortcutParameters()
+            RelocCompat.updateAppShortcutParameters()
 
             let summary = RelocBackupImportSummary(
                 addedFavorites: addedFavorites,
@@ -2664,7 +2664,7 @@ public final class RelocViewModel: ObservableObject {
             )
         }
         store.saveFavorites(favorites)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func toggleFavorite(forRecent recent: RecentLocation) {
@@ -2683,7 +2683,7 @@ public final class RelocViewModel: ObservableObject {
             )
         }
         store.saveFavorites(favorites)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func saveCurrentAsFavorite(name: String, group: String? = nil, note: String? = nil) {
@@ -2703,7 +2703,7 @@ public final class RelocViewModel: ObservableObject {
             at: 0
         )
         store.saveFavorites(favorites)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func updateFavorite(
@@ -2736,7 +2736,7 @@ public final class RelocViewModel: ObservableObject {
             altitude: min(50_000.0, max(-500.0, altitude))
         )
         store.saveFavorites(favorites)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func renameFavorite(id: UUID, newName: String) {
@@ -2744,19 +2744,19 @@ public final class RelocViewModel: ObservableObject {
         guard !trimmed.isEmpty, let idx = favorites.firstIndex(where: { $0.id == id }) else { return }
         favorites[idx].name = trimmed
         store.saveFavorites(favorites)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func deleteFavorite(at offsets: IndexSet) {
         favorites.remove(atOffsets: offsets)
         store.saveFavorites(favorites)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func deleteFavorite(id: UUID) {
         favorites.removeAll { $0.id == id }
         store.saveFavorites(favorites)
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     public func recordRecent(name: String, subtitle: String?, location: TargetLocation) {

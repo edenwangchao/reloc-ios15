@@ -6,7 +6,7 @@ struct RelocApp: App {
     @ObservedObject private var viewModel = RelocViewModel.shared
 
     init() {
-        RelocAppShortcuts.updateAppShortcutParameters()
+        RelocCompat.updateAppShortcutParameters()
     }
 
     var body: some Scene {

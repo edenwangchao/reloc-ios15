@@ -11,7 +11,7 @@ struct ConfigurationView: View {
     @State private var sharedFileItem: SharedFileItem?
 
     var body: some View {
-        NavigationStack {
+        relocNavigationStack {
             Form {
                 Section {
                     Stepper(value: $viewModel.intervalSeconds, in: 1.0...10.0, step: 0.5) {

@@ -163,7 +163,7 @@ struct SettingsIconBadge: View {
             .font(.system(size: 13, weight: .semibold))
             .foregroundStyle(.white)
             .frame(width: 28, height: 28)
-            .background(color.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+            .background(RelocCompat.iconBadgeFill(color), in: RoundedRectangle(cornerRadius: 7, style: .continuous))
     }
 }
 

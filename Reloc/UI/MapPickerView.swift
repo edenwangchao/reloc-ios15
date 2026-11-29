@@ -182,7 +182,7 @@ struct MapPickerView: View {
             .padding(.top, 8)
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
-        .toolbarBackground(.hidden, for: .tabBar)
+        .relocToolbarBackgroundHidden()
         .relocOnChange(of: searchText) { newValue in
             handleSearchTextChange(newValue)
         }
@@ -246,8 +246,7 @@ struct MapPickerView: View {
         }
         .sheet(isPresented: $showRouteGoalSheet) {
             RouteGoalSheet(viewModel: viewModel)
-                .presentationDetents([.fraction(0.62), .large])
-                .presentationDragIndicator(.visible)
+                .relocSearchSheetDetents()
         }
         .fileImporter(
             isPresented: $showGPXImporter,
@@ -777,19 +776,13 @@ struct MapPickerView: View {
     private var searchDropdownCard: some View {
         Group {
             if !searchResults.isEmpty {
-                ViewThatFits(in: .vertical) {
+                relocFitOrScroll {
                     searchResultsContent
-                    ScrollView {
-                        searchResultsContent
-                    }
                 }
                 .frame(maxHeight: 240)
             } else if !searchCompleter.suggestions.isEmpty {
-                ViewThatFits(in: .vertical) {
+                relocFitOrScroll {
                     searchCompletionsContent
-                    ScrollView {
-                        searchCompletionsContent
-                    }
                 }
                 .frame(maxHeight: 240)
             } else if let message = searchStatusMessage {
@@ -3047,7 +3040,7 @@ private struct RouteGoalSheet: View {
     private let lapPresets: [Int] = [2, 3, 5, 8, 10]
 
     var body: some View {
-        NavigationStack {
+        relocNavigationStack {
             Form {
                 Section {
                     Picker(L10n.tr("route.goal.mode.label"), selection: $viewModel.routeStopGoalKind) {
@@ -3201,7 +3194,7 @@ private struct ManualCoordinateSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
+        relocNavigationStack {
             Form {
                 Section {
                     Picker(L10n.tr("manual.datum.label"), selection: $datum) {

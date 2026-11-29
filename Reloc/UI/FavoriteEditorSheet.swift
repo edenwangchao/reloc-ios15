@@ -61,7 +61,7 @@ struct FavoriteEditorSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
+        relocNavigationStack {
             Form {
                 Section {
                     HStack(spacing: 12) {
