@@ -1484,8 +1484,14 @@ public final class RelocViewModel: ObservableObject {
                   let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
                 return nil
             }
-            let addrDict = json["address"] as? [String: Any] ?? [:]
-            let name = (json["name"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+            let addrDict = (json["address"] as? [String: Any]) ?? [:]
+            // Broken into a helper so the long coalescing chain type-checks quickly
+            // (older Xcode accepted this inline; newer compilers time out).
+            func nonEmpty(_ value: String?) -> String? {
+                guard let value, !value.isEmpty else { return nil }
+                return value
+            }
+            let name = nonEmpty(json["name"] as? String)
                 ?? (addrDict["road"] as? String)
                 ?? (addrDict["neighbourhood"] as? String)
                 ?? (addrDict["suburb"] as? String)
